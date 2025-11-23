@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriView</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>NutRiview</h1>
+            <p><em>For all people who value eating good food!</em></p>
+            <p>Welcome to NutriView — a fun mix of <strong>nutrition</strong> and <strong>view/review</strong>!</p>
+        </header>
+
+        <main>
+            <section id="home-view" class="view active">
+                <div class="card">
+                    <h2>Pick your dining hall to see the menu and reviews</h2>
+                    <p style="margin-top: 8px;">
+                        Feel free to leave your own review as well!
+                    </p>
+
+                    <h3 style="margin-top: 16px">Dining Halls</h3>
+                    <div class="dropdown">
+                        <label for="dining-halls">Select a dining hall:</label>
+                        <select id="dining-halls">
+                            <option value="">--Choose a Hall--</option>
+                            <option value="gordons">Gordon Avenue Market</option>
+                            <option value="lizs">Liz's</option>
+                            <option value="rhettas">Rhettas</option>
+                            <option value="fourlakes">Four Lakes</option>
+                            <option value="carsons">Carsons</option>
+                            <option value="lowellmarket">Lowell Market</option>
+                        </select>
+                    </div>
+
+                    <div id="hall-links" style="margin-top: 16px;">
+                        <a id="gordons-link" class="link-button" href="gordons.html" style="display:none;">Go to Gordon Avenue Market</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const dropdown = document.getElementById('dining-halls');
+        const gordonsLink = document.getElementById('gordons-link');
+
+        dropdown.addEventListener('change', () => {
+            if (dropdown.value === 'gordons') {
+                gordonsLink.style.display = 'inline-block';
+            } else {
+                gordonsLink.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

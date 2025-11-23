@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Reviews</title>
+
+    <link rel="stylesheet" href="stylefood.css" />
+
+    <style>
+        /* Extra styling just for this page */
+
+        .review-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .review-left {
+            max-width: 70%;
+        }
+
+        .review-name {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #1a73e8;
+        }
+
+        .review-text {
+            margin: 0;
+        }
+
+        .review-hearts {
+            font-size: 20px;
+            white-space: nowrap;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+    <header>
+        <h1 id="dish-title">Dish Name</h1>
+        <p class="subtitle">student reviews from NutriView</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <a href="gordons.html" class="back-link">← Back to Menu</a>
+
+            <div id="reviews"></div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // =====================================
+    // 1. Get dish name from URL
+    // =====================================
+    const params = new URLSearchParams(window.location.search);
+    const dish = params.get("dish") || "Unknown Dish";
+
+    document.getElementById("dish-title").textContent = dish;
+
+    // =====================================
+    // 2. Load reviews from localStorage
+    // =====================================
+    const storedReviews = JSON.parse(localStorage.getItem("gordonReviews")) || {};
+    const reviewsDiv = document.getElementById("reviews");
+
+    function renderReviews() {
+        reviewsDiv.innerHTML = "";
+
+        const dishReviews = storedReviews[dish];
+
+        if (!dishReviews || dishReviews.length === 0) {
+            reviewsDiv.innerHTML =
+                '<p class="no-reviews">No reviews yet. Go back to the menu and add one!</p>';
+            return;
+        }
+
+        dishReviews.forEach(r => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "review-card";
+
+            const left = document.createElement("div");
+            left.className = "review-left";
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "review-name";
+            nameEl.textContent = r.name;
+
+            const textEl = document.createElement("p");
+            textEl.className = "review-text";
+            textEl.textContent = r.text;
+
+            left.appendChild(nameEl);
+            left.appendChild(textEl);
+
+            const right = document.createElement("div");
+            right.className = "review-hearts";
+            right.textContent = "❤️".repeat(r.rating);
+
+            wrapper.appendChild(left);
+            wrapper.appendChild(right);
+
+            reviewsDiv.appendChild(wrapper);
+        });
+    }
+
+    renderReviews();
+</script>
+
+</body>
+</html>

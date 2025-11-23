@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriView - Gordon Avenue Market</title>
+
+    <link rel="stylesheet" href="stylefood.css" />
+</head>
+
+<body>
+<div class="app">
+
+    <header>
+        <h1>NutriView</h1>
+        <p><em>For all people who value eating good food!</em></p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Today's Menu - Gordon Avenue Market</h2>
+            <a href="index.html" class="back-btn">← Return to Menu</a>
+            <div id="menu" class="menu"></div>
+        </div>
+    </main>
+
+</div>
+
+<script>
+
+    /* --- 1. MENU ITEMS + IMAGES --- */
+
+    const menuItems = [
+        { name: "Great Greens", image: "food-images/great-greens.jpg" },
+        { name: "Pineapple Slice Fresh", image: "food-images/pineapple-slice-fresh.jpg" },
+        { name: "Cream Of Wheat (VN)", image: "food-images/cream-of-wheat.jpg" },
+        { name: "Build Your Own Yogurt Bar", image: "food-images/yogurt-bar.jpg" },
+        { name: "Chocolate Ice Cream (Soft Serve)", image: "food-images/chocolate-ice-cream.jpg" }
+    ];
+
+    const menuDiv = document.getElementById("menu");
+
+    /* Load reviews if they exist */
+    let storedReviews = JSON.parse(localStorage.getItem("gordonReviews")) || {};
+
+    function saveReviews() {
+        localStorage.setItem("gordonReviews", JSON.stringify(storedReviews));
+    }
+
+    /* --- 2. RENDER MENU ITEMS --- */
+
+    menuItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "menu-row";
+
+        const dishParam = encodeURIComponent(item.name);
+
+        div.innerHTML = `
+            <img src="${item.image}" class="food-img" alt="${item.name}">
+
+            <div class="food-info">
+                <h4>
+                    <a href="food.html?dish=${dishParam}">
+                        ${item.name}
+                    </a>
+                </h4>
+
+                <div class="hearts">
+                    <span class="heart">&#10084;</span>
+                    <span class="heart">&#10084;</span>
+                    <span class="heart">&#10084;</span>
+                    <span class="heart">&#10084;</span>
+                    <span class="heart">&#10084;</span>
+                </div>
+
+                <input type="text" placeholder="Your Name" class="review-name" />
+                <textarea placeholder="Write a review..." class="review-text" rows="2"></textarea>
+                <button class="review-btn">Add Review</button>
+            </div>
+        `;
+
+        /* Handle heart clicks */
+        const hearts = div.querySelectorAll('.heart');
+        let currentRating = 0;
+
+        hearts.forEach((heart, i) => {
+            heart.addEventListener("click", () => {
+                currentRating = i + 1;
+                hearts.forEach((h, j) => h.classList.toggle("selected", j < currentRating));
+            });
+        });
+
+        /* Handle review submit */
+        const submitBtn = div.querySelector(".review-btn");
+        const nameInput = div.querySelector(".review-name");
+        const textInput = div.querySelector(".review-text");
+
+        submitBtn.addEventListener("click", () => {
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+
+            if (!name || !text || currentRating === 0) {
+                alert("Provide name, review, and rating!");
+                return;
+            }
+
+            if (!storedReviews[item.name]) storedReviews[item.name] = [];
+            storedReviews[item.name].push({
+                name,
+                text,
+                rating: currentRating
+            });
+
+            saveReviews();
+
+            // Clear form
+            nameInput.value = "";
+            textInput.value = "";
+            hearts.forEach(h => h.classList.remove("selected"));
+            currentRating = 0;
+
+            // REDIRECT TO THANK-YOU PAGE
+            window.location.href = "thankyou.html";
+        });
+
+        menuDiv.appendChild(div);
+    });
+
+</script>
+
+</body>
+</html>
+

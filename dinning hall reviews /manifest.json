@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "NutriView Dining Hall Ratings",
+  "version": "1.0.0",
+  "description": "Adds heart ratings to Nutrislice dining menus and links each food to your NutriView review page.",
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.nutrislice.com/*",
+        "https://*/menu/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ]
+}

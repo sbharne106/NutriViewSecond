@@ -1,0 +1,148 @@
+body { 
+    font-family: Arial;
+     background: #f4f4f4;
+      margin: 0;
+     padding: 20px;
+ }
+.app { 
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+h1 { 
+    text-align: center;
+    margin-bottom: 20px;
+     }
+.review {
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 6px; 
+    }
+    
+body {
+    font-family: Arial;
+    background-color: #f4f4f4;
+    margin: 0; padding: 0; 
+    }
+.app {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px; 
+    }
+header {
+    text-align: center;
+    padding-bottom: 20px; 
+    }
+.card { 
+    background-color: #fff; 
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    }
+.menu {
+    margin-top: 20px;
+     }
+.menu-item {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px; 
+    }
+.menu-item h4 {
+    margin: 0 0 4px 0;
+     }
+.menu-item a { 
+    text-decoration: none;
+    color: #2a7ae2; 
+    }
+.menu-item a:hover {
+    text-decoration: underline; 
+    }
+.review-btn { 
+    margin-top: 6px;
+    padding: 4px 8px;
+    background-color: #2a7ae2; 
+    color: white; border: none; 
+    border-radius: 4px; 
+    cursor: pointer; }
+.review-btn:hover {
+    background-color: #155fa0; }
+.hearts {
+    margin-top: 6px; }
+.heart { 
+    cursor: pointer;
+    font-size: 20px;
+    color: #ccc; }
+.heart.selected { 
+    color: red;
+ }
+ /* Improved review card layout */
+.review-card {
+    background: #fff;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Reviewer name + stars header row */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.review-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f68d0;
+}
+
+.review-stars {
+    font-size: 20px;
+    color: #e63946;
+    white-space: nowrap;
+}
+
+/* Review text */
+.review-text {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333;
+}
+.menu-item img {
+    width: 120px;     /* Increase this to make images bigger */
+    height: auto;     /* Keeps proportions correct */
+    border-radius: 8px;
+    margin-bottom: 8px;
+    object-fit: cover;  /* crops nicely, optional */
+}
+.menu-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    gap: 20px;
+}
+
+.food-info {
+    flex: 1;
+}
+
+.menu-row h4 a {
+    text-decoration: none;
+    color: #1a73e8;
+    font-size: 18px;
+}
+
+.menu-row h4 a:hover {
+    text-decoration: underline;
+}
+
+
